@@ -1,5 +1,5 @@
 ## Client
-- Client collects login information prior to sending `112: Client Connect`.
+- Client collects login information prior to sending `112: Client Connect`, sends them as payload to message (see Messages section below).
 
 ## Server
 
