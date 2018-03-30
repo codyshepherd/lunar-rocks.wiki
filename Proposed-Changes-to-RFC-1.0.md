@@ -5,7 +5,9 @@
 - Server accepts messages other than `112: Client Connect` only after first validating an HMAC-signed JWT Timeout Token.
   - Failed validation results in message being ignored [possibly alerting some other part of backend]
 - Server goroutine (per connection) maintains timeout state and periodically checks for timeout (see wiki page on Tokens). 
-- Server updates internal state for each valid message from a valid user account.
+- Server updates internal state for each valid message from a valid user account, and for each valid message from any anonymous account participating in a session owned by a registered user.
+- Server periodically writes User-owned internal state to file-based storage (database).
+- Server writes to file for user-owned internal state any time any one of a User's token is invalidated.
 
 ## Messages
 - Payload for message `112: Client Connect` is now a `Credentials` object.
