@@ -25,7 +25,7 @@
   - Can own sessions
 
 ## Timeout
-- Timeout is handled in goroutines (one per connection); goroutine checks for timeout once every minute (anonymous clients), or day (registered user clients).
+- Timeout is handled in goroutines (one per connection); goroutine checks for timeout once every minute (anonymous clients), or day (registered user clients). Cutoff times resolve likewise to the same granularity (rounding down): to the day for registered users, to the minute for anonymous users.
 - Elapsed timeout results in different actions depending on login type:
   - Anonymous: user kicked and state cleared
   - Authenticated: token invalidated, user kicked if no valid tokens in DB
