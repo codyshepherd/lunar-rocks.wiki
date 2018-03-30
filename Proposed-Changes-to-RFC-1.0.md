@@ -4,16 +4,17 @@
 ## Server
 - Server accepts messages other than `112: Client Connect` only after first validating an HMAC-signed JWT Timeout Token.
   - Failed validation results in message being ignored [possibly alerting some other part of backend]
-- Server goroutine (per connection) maintains timeout state and periodically checks for timeout. 
+- Server goroutine (per connection) maintains timeout state and periodically checks for timeout (see wiki page on Tokens). 
+- Server updates internal state for each valid message from a valid user account.
 
 ## Messages
 - Payload for message `112: Client Connect` is now a `Credentials` object.
     Credentials {
         username: string
-        hash: bytes
+        password: string
     }
-  - In the anonymous login case, hash will be empty.
-  - `hash` is a password hashed by Client using argon2 [argon2 key hashing parameters here; likely >= 256 bytes]
+  - In the anonymous login case, password will be empty.
+  
  
 ## Login Types
 - Anonymous
