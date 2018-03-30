@@ -13,8 +13,7 @@
         username: string
         password: string
     }
-  - In the anonymous login case, password will be empty.
-  
+  - In the anonymous login case, password will be empty.  
  
 ## Login Types
 - Anonymous
