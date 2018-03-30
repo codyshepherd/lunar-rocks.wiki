@@ -4,7 +4,7 @@ Validation tokens are issued to browser-based clients by the server upon success
 The purpose of Validation Tokens is to provide the client with a way to prove its authentication status with each message, and to provide the server with a way to validate the integrity of messages (MAC).
 
 ## Token Types
-There are two types of Tokens: User and Anonymous. These correspond to the two types of users understood by the server. User tokens are long-lived and will only become invalidated under specific circumstances (see below). Anonymous tokens are short lived (24 hours), and are meant to become invalidated under a wide range of conditions.
+There are two types of Tokens: User and Anonymous. These correspond to the two types of users understood by the server. User tokens are long-lived and will only become invalidated under specific circumstances. Anonymous tokens are short lived (24 hours), and are meant to become invalidated under a wider range of conditions.
 
 ### User Token
 User Tokens are issued to clients upon successful validation of User credentials. They are stored by the client in browser-based local storage ([relevant link](https://auth0.com/docs/security/store-tokens)).
