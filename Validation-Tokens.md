@@ -11,12 +11,16 @@ User Tokens are issued to clients upon successful validation of User credentials
 
 User Tokens are computed by digesting system time (as a nonce), client device information (MAC address), username, and password hash into an argon2 hash (digesting password hash allows recomputing of the token without having to store password in PT). 
 
-User tokens are stored on the server side in a token database under the User's name, along with the system time at which the token was initialized, the device information (along with with a plain text description of the device), and a "Valid" boolean value. A single User may have more than one valid token at a time, up to a maximum of ten.
+User tokens are stored on the server side in a token database under the User's name, along with the system time at which the token was initialized, the device information (along with with a plain text description of the device), a "Valid" boolean value, and an "Active" boolean value. A single User may have more than one valid token at a time, up to a maximum of ten. But only one token may be considered active at a time. If a client sends a message signed by a previously inactive token when the message's user ID already has a token active, the messaged signed by the inactive token will be rejected.
+
+The validity of a User Token (corresponding to the "Valid" field in the token's DB entry) expires six months after its creation.
+
+The active classification of a User Token (corresponding to the "Active" field in the token's DB entry) expires as soon as the web socket for the corresponding device is closed. 
 
 **INVALIDATION CONDITIONS**
 
 - User logs out (RFC Message __106: Client Disconnect__).
-- User times out (~6 months)
+- Token times out (~6 months)
 - Client sends new login request (RFC Message __112: Client Connect__) from a device mapping to a currently valid token in the server DB (this represents the case where the user clears their local storage before their device session has timed out)
 - User logs in from a new device and already has valid tokens mapped to ten different unique devices; the oldest token will be invalidated first (in the future we might remove this limit and/or prompt the user to choose which other device becomes invalidated).
 
