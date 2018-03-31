@@ -10,6 +10,9 @@
 - Server writes to file for user-owned internal state any time any one of a User's token is invalidated.
 
 ## Messages
+- Two new fields for every message:
+  - Token: the argon2 hash issued to the client by the server
+  - Digest: HMAC of entire message (minus token) using token as key
 - Payload for message `112: Client Connect` is now a `Credentials` object.
     Credentials {
         username: string
