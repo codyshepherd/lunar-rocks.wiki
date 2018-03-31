@@ -14,10 +14,10 @@
   - Token: the argon2 hash issued to the client by the server
   - Digest: HMAC of entire message (minus token) using token as key
 - Payload for message `112: Client Connect` is now a `Credentials` object.
-    Credentials {
-        username: string
-        password: string
-    }
+    > Credentials {
+    >    username: string
+    >    password: string
+    > }
   - In the anonymous login case, password will be empty.  
  
 ## Login Types
