@@ -14,4 +14,6 @@
 - 16th-note granularity (with tempo, this may simply be equivalent to more columns in the grid)
 - Tempo per Session, adjustable within some range
 - Extensible instrument interface
-- Server-side CLI for manipulating state* * 
+- Server-side CLI for manipulating state
+- Display active users
+- Chat: general and per-session
