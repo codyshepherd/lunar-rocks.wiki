@@ -8,3 +8,13 @@
 - Users should be able to change the dimensions and configuration of the note grid
   - Default (open) config
   - Pick-a-scale
+  - Manually add/remove note rows based on position
+- Max number of Sessions per unique user
+  - active
+  - saved
+- Max number of anonymous users
+- Chat buffer per Session
+- Get rid of broadcast
+
+## Optional
+- Bottom drawer with Note Edit grid, and higher-level representation above
