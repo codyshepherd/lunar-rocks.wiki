@@ -1,0 +1,1 @@
+- UNDECIDED: Saving a session involves either copying or marking a version
