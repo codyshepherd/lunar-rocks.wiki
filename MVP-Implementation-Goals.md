@@ -1,1 +1,2 @@
 - UNDECIDED: Saving a session involves either copying or marking a version
+- Chat service saves all/more of chat records; client caches only a small portion (~100 lines)
