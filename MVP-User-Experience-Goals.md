@@ -15,6 +15,7 @@
 - Max number of anonymous users
 - Chat buffer per Session
 - Get rid of broadcast
+- Users only active in one session at a time
 
 ## Optional
 - Bottom drawer with Note Edit grid, and higher-level representation above
