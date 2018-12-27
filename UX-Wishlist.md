@@ -1,0 +1,8 @@
+- Export track to audio artifact
+  - user can set "forkable" option on track/session implementation
+- General chat channel with some kind of moderation
+- List of public/private sessions
+- Set metadata tags/categories on sessions
+- Showcase tracks on Profile page
+- Public tracks "Leaderboard" page
+- Users can "Like" tracks or sessions
