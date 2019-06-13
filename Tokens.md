@@ -1,3 +1,26 @@
+# 12 June 2019
+
+## Token Names
+
+* Bigfoot Token (long-term)
+* Pixie Token (short-term)
+
+## Logging In
+
+Users get a new Bigfoot token, which they present for additional requests to services.
+
+## Changing account info
+
+Users get an Pixie token by inputting password when in a logged in state (by presenting new password along with Bigfoot Token and password). This token will allow users to request account changes from accounts service.
+
+New Pixie and Bigfoot tokens are issued upon successful account change transaction, and all old tokens are invalidated. Otherwise, Pixie token times out in ~10 mins (e.g.), and no change occurs to Bigfoot Token.
+
+TENTATIVE: tokens will be stored with capabilities and revocation times/status in a token database as part of accounts service.
+
+---
+
+# Old
+
 ## Token Issuing
 Validation tokens are issued to browser-based clients by the server upon successful login. Successful login can entail registered user authentication (discussed elsewhere [LINK]), or "anonymous login."
 
